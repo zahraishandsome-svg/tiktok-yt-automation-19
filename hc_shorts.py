@@ -134,11 +134,16 @@ def db(cid):
 
 def sources(cid, con):
     """{tiktok id: {"yt", "title"}} = every long episode uploaded to the channel that is public now."""
-    rows = con.execute("SELECT p.tiktok_video_id t, p.youtube_video_id y, p.tiktok_timestamp ts, "
-                       "COALESCE(m.title, p.tiktok_title) n FROM posted_videos p LEFT JOIN ai_metadata m "
-                       "ON m.tiktok_video_id=p.tiktok_video_id AND m.channel_id=p.channel_id WHERE p.channel_id=? "
-                       "AND p.status='uploaded' AND p.format_type='longform' AND p.youtube_video_id IS NOT NULL",
-                       (cid,)).fetchall()
+    try:
+        rows = con.execute("SELECT p.tiktok_video_id t, p.youtube_video_id y, p.tiktok_timestamp ts, "
+                           "COALESCE(m.title, p.tiktok_title) n FROM posted_videos p LEFT JOIN ai_metadata m "
+                           "ON m.tiktok_video_id=p.tiktok_video_id AND m.channel_id=p.channel_id WHERE p.channel_id=? "
+                           "AND p.status='uploaded' AND p.format_type='longform' AND p.youtube_video_id IS NOT NULL",
+                           (cid,)).fetchall()
+    except sqlite3.OperationalError:   # no ai_metadata table yet
+        rows = con.execute("SELECT tiktok_video_id t, youtube_video_id y, tiktok_timestamp ts, tiktok_title n "
+                           "FROM posted_videos WHERE channel_id=? AND status='uploaded' AND format_type='longform' "
+                           "AND youtube_video_id IS NOT NULL", (cid,)).fetchall()
     src = {str(r["t"]): {"yt": r["y"], "title": r["n"] or "", "ts": r["ts"] or 0} for r in rows}
     key = os.environ.get("YT_API_KEY")
     if key and src:   # only long videos that are public
