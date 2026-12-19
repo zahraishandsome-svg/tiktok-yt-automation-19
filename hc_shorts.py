@@ -309,6 +309,20 @@ def make_one(channel, tid, info, ledger, work):
             if not chk["ok"]:
                 feedback = "the finished Short failed the check: " + "; ".join(chk["problems"])
                 continue
+        else:
+            # passed, but Claude still suggests a better text position: apply it once, keep it only if it passes
+            fix = {"caps_from": max(0.0, float(chk["caps_from"])),
+                   "hook_y": min(520, max(200, chk["hook_y"])), "cap_y": min(1450, max(1150, chk["cap_y"]))}
+            if any(fix[k] != params[k] for k in fix):
+                p2 = {**params, **fix, "out": str(work / f"{p['slug'][:40]}_v2.mp4")}
+                try:
+                    res2 = vshort.render(dict(p2))
+                    chk2 = review(res2["out"], p2, res2, p, work)
+                    log.info("polish check: ok=%s problems=%s", chk2["ok"], chk2["problems"])
+                    if chk2["ok"]:
+                        params, res = p2, res2
+                except vshort.Stop as exc:
+                    log.info("polish render stopped (%s) - keeping the passed version", exc)
         return {**p, "cuts": res["cuts"], "params": {k: params[k] for k in ("hook_y", "cap_y", "caps_from")}}, res
     return None, "no passing Short after 3 plans: " + feedback[:150]
 
