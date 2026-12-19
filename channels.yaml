@@ -1,0 +1,74 @@
+# TikTok to YouTube Channel Pairs
+
+channels:
+  - id: channel_10
+    # Owner 2026-12-19: rebrand of a vacant channel (its old videos made Private) for TikTok @_hungrycousins_
+    # (two cousins' food-competition series). Cloud only. Owner: "tarteeb order sahi maintain krna hai aur shorts
+    # bnani hai long se aur iski apni original shorts ... long daily ya ek din chor k ... shorts 1 ya 2 woh bhi Api
+    # decide krega" -> upload_mode story_order (series mode) + daily_plan (Claude decides each day) + hc_shorts.py.
+    tiktok_username: "_hungrycousins_"
+    youtube_channel_name: "Hungry Cousins"
+    google_credentials_file: "credentials/channel_10_client_secret.json"
+    oauth_token_file: "tokens/channel_10_token.json"
+    videos_per_day: 3
+    description_footer: ""
+    default_tags:
+      - food challenge
+      - eating challenge
+      - food competition
+      - cousins
+      - mukbang
+    youtube_category_id: "24"
+    enabled: true
+    ai_longform_metadata: English
+    ai_meta_transcript: true
+    max_retry_days: 7
+    shorts_max_seconds: 180
+    upload_mode: story_order
+    daily_plan: true                # Claude decides each day: long episode or not, 0-2 Shorts (src/daily_plan.py)
+    cut_shorts: false               # Shorts cut from posted episodes: ON only after the owner approves a sample
+    cuts_per_episode: 3
+    # run slot 1 = LONG episode (18:30 UTC). Run slots 2 and 3 = the creators' own short clips, used by
+    # hc_shorts.py Short slots 1 (15:30 UTC) and 2 (22:30 UTC). Gates: long >= 100K views, own short >= 100K, >= 30 s.
+    viral:
+      slot_kinds: {1: long, 2: short, 3: short}
+      long_min_views: 100000
+      short_min_views: 100000
+      short_min_seconds: 30
+    story:
+      series: true                  # episode order, no life stages
+      shorts_follow_longs: true     # an own short clip never goes up before the long episodes posted before it
+      start_date: "2026-06-01"
+      start_name: "the series"
+      stages: []
+      lag_days: 400
+    ad_words: "#\\w*partner\\b|#ad\\b|#sponsored|\\bsponsored by\\b|use code|code:? ?[a-z0-9]{5,}|% off|#gifted"
+    ad_promo_codes: true
+    source_catalog: data/source_catalog_hungry_cousins.json
+    max_download_candidates: 6
+    ai_niche: >-
+      Hungry Cousins ("Cousin Hunger Games" in Season 1): two adult cousins, Teigen and Avery, face off in food
+      competitions: IHOP pancakes, McNuggets, soup, Dunkin donuts, pizza, watermelon, a 4-part 10,000-calorie
+      challenge, Season 2: never-ending pasta, Fenway hot dogs, pumpkin items, jumbo cinnamon rolls, AYCE sushi,
+      Halloween candy, McDoubles, spicy wings, Chinese food, Thanksgiving feast, Coke vs Pepsi, a 12-day Christmas
+      food advent. The channel posts the series IN ORDER. Audience: US food-challenge and mukbang fans (teens to
+      30s). Never guess who is who or anyone's gender: use the names only as the caption or transcript makes clear,
+      otherwise "we", "my cousin", "the cousins". LONG title: like the top food-challenge channels - the challenge
+      and its most striking TRUE number or stake first, then the episode label the caption gives, e.g.
+      "We Ate 100 McNuggets in One Sitting | Cousin Hunger Games Ep. 4" or "Never-Ending Pasta Bowl Challenge |
+      Hungry Cousins S2 Ep. 1" (examples of the format only - use only facts from the caption, transcript and
+      frames), 45-90 characters, no hashtags, no ALL-CAPS sentence. Long DESCRIPTION: "we" voice, 2-4 short lines of
+      what happens (true facts only, do not reveal the winner in the first line), one line asking viewers whose team
+      they are on, "Subscribe for the next episode!", last line 5 hashtags. SHORT title (their own short clips): a
+      hook from the clip + 1 emoji + 2 hashtags + #shorts, under 100 characters. Short DESCRIPTION: 1-2 lines + a
+      comment question + 5 hashtags. No links, no codes, no brand promotion.
+    ai_skip_rules: >-
+      a paid ad or brand deal (#ad, sponsored, a brand partner read, "use my code"); a teaser, trailer or
+      "coming next week" announcement without the competition itself; a holiday greeting; vomiting or gross-out as
+      the focus; a clip that makes no sense on its own because the video before it is not on the channel yet
+    thumbnail_style: us_food_competition
+    repost_fallback: false
+    slot_publish_times_utc:
+      1: "18:30"   # LONG, 1:30 PM ET
+      2: "15:30"   # own short clip (Short slot 1), 10:30 AM ET
+      3: "22:30"   # own short clip (Short slot 2), 5:30 PM ET

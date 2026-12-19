@@ -1,0 +1,54 @@
+name: Shorts - Channel 10 Hungry Cousins (slot 1 = 15:30 UTC, slot 2 = 22:30 UTC; the daily plan says how many)
+
+on:
+  workflow_dispatch:
+    inputs:
+      slot: {description: "Short slot (1 or 2)", required: true, default: "1"}
+      dry_run: {description: "Dry run (no upload)", required: false, default: "false"}
+      src: {description: "Optional TikTok id of a long episode to cut (sample/test)", required: false, default: ""}
+
+concurrency:
+  group: channel_10-data        # long + Shorts runs share the DB: one at a time
+  cancel-in-progress: false
+
+env:
+  DB_PAGE_ID: channel_10
+
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          client_secret: ${{ secrets.CHANNEL_10_CLIENT_SECRET }}
+          token: ${{ secrets.CHANNEL_10_TOKEN }}
+          cookies: ${{ secrets.TIKTOK_COOKIES }}
+      - name: Write .env
+        run: |
+          echo "LOG_LEVEL=INFO" >> .env
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then echo "DRY_RUN=true" >> .env; else echo "DRY_RUN=false" >> .env; fi
+      - name: Plan + own short clip or a Short cut from an episode (Claude supervises every step)
+        env:
+          # plan + own clips: API key first, then the subscription; cut Shorts: subscription only
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+        run: |
+          ARGS="--channel channel_10 --slot ${{ github.event.inputs.slot }}"
+          [ "${{ github.event.inputs.dry_run }}" = "true" ] && ARGS="$ARGS --dry-run"
+          [ -n "${{ github.event.inputs.src }}" ] && ARGS="$ARGS --src ${{ github.event.inputs.src }}"
+          python hc_shorts.py $ARGS
+      - name: Commit data
+        if: always()
+        uses: ./.github/actions/commit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: "short-${{ github.event.inputs.slot }}-${{ github.run_id }}"
+          path: |
+            out_shorts/
+            logs/
+          retention-days: 14
