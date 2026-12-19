@@ -1,0 +1,27 @@
+{
+ "2026-12-19": {
+  "long": true,
+  "shorts": 1,
+  "why": "This is a fresh channel with 0 uploads and 28 long episodes waiting (more than 10), so we start the every-2nd-day rhythm with the first long episode today. Only 1 own Short is ready and 0 cut Shorts are possible yet, so we post that single Short today; cut Shorts will open up once episodes are on the channel.",
+  "by": "claude",
+  "facts": {
+   "date_utc": "2026-12-19",
+   "long_episodes_waiting": 28,
+   "next_long_episode": "The second competition of the Cousin Hunger Games! The battlefield: @...",
+   "next_long_posted_by_creator": "2026-06-13",
+   "creator_newest_long": "2026-12-15",
+   "creator_long_episodes_per_week_last_60_days": 1.17,
+   "days_since_our_last_long": null,
+   "days_since_our_last_short": null,
+   "own_short_clips_ready_now": 1,
+   "own_short_clips_waiting_later_in_the_series": 2,
+   "cut_shorts_enabled": true,
+   "cut_shorts_made_on": "laptop",
+   "cut_shorts_still_possible_from_posted_episodes": 0,
+   "longs_uploaded_total": 0,
+   "shorts_uploaded_total": 0,
+   "our_latest_uploads": []
+  },
+  "at": "2026-12-19T15:32:06+00:00"
+ }
+}
