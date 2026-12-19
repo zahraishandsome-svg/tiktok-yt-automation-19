@@ -20,6 +20,10 @@ channels:
       - mukbang
     youtube_category_id: "24"
     enabled: true
+    # owner 19 Dec 2026: channel not phone-verified -> YouTube refuses custom thumbnails (403),
+    # so LONG videos upload PRIVATE. After the owner verifies at youtube.com/verify, set this to true
+    # and make the held Private videos Public (with their thumbnails) in Studio.
+    custom_thumbnails: false
     ai_longform_metadata: English
     ai_meta_transcript: true
     max_retry_days: 7
