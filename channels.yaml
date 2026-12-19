@@ -26,7 +26,7 @@ channels:
     shorts_max_seconds: 180
     upload_mode: story_order
     daily_plan: true                # Claude decides each day: long episode or not, 0-2 Shorts (src/daily_plan.py)
-    cut_shorts: false               # false until the owner approves the sample, then "laptop": cut Shorts are made and
+    cut_shorts: laptop              # owner approved sample1 19 Dec; was false until the owner approves the sample, then "laptop": cut Shorts are made and
                                     # uploaded by the laptop task (owner 19 Dec: edited Shorts on the laptop, Related video
                                     # = the full episode, which the API cannot set); the cloud only counts them in the plan
     cuts_per_episode: 3
