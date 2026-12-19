@@ -107,6 +107,14 @@ def facts(channel) -> dict:
     days_short = min([age_days(r) for r in short_rows], default=None)
 
     ledger, passed = _load(LEDGER, []), _load(PASSED, {})
+    # cut Shorts made + uploaded on the laptop (owner 19 Dec 2026) are recorded in data/laptop_cuts.json
+    lap = _load(ROOT / "data" / "laptop_cuts.json", {"cuts": [], "exhausted": {}})
+    ledger = ledger + [{"src": c.get("src"), "date": c.get("date")} for c in lap.get("cuts", [])]
+    passed = {**passed, **lap.get("exhausted", {})}
+    lap_days = [(now - datetime.fromisoformat(c["date"] + "T16:00:00+00:00").timestamp()) / 86400
+                for c in lap.get("cuts", []) if c.get("date")]
+    if lap_days:
+        days_short = min([x for x in [days_short] if x is not None] + [max(0.0, min(lap_days))])
     per_ep = int(channel.get("cuts_per_episode", 3))
     cut_cap = 0
     if channel.get("cut_shorts"):
@@ -139,6 +147,7 @@ def facts(channel) -> dict:
         "own_short_clips_ready_now": len(orig_now),
         "own_short_clips_waiting_later_in_the_series": len(originals) - len(orig_now),
         "cut_shorts_enabled": bool(channel.get("cut_shorts")),
+        "cut_shorts_made_on": "laptop" if channel.get("cut_shorts") == "laptop" else "cloud",
         "cut_shorts_still_possible_from_posted_episodes": cut_cap,
         "longs_uploaded_total": len(long_rows),
         "shorts_uploaded_total": len(short_rows),

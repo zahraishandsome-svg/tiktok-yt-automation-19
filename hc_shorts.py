@@ -381,7 +381,10 @@ def main():
             return 0
         if own_short(a.channel, a.slot, a.dry_run):
             return 0
-        if not channel.get("cut_shorts"):
+        if channel.get("cut_shorts") == "laptop":
+            log.info("no own short clip is next in the series - the laptop task cuts today's Short (owner 19 Dec)")
+            return 0
+        if channel.get("cut_shorts") is not True:
             log.info("no own short clip is next in the series, and cut Shorts wait for the owner's OK - none today")
             return 0
 
