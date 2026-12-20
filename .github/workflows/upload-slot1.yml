@@ -4,6 +4,8 @@ on:
   workflow_dispatch:
     inputs:
       dry_run: {description: "Dry run (no actual upload)", required: false, default: "false"}
+      thumbs_only: {description: "Only make the AI thumbnail (no upload)", required: false, default: "false"}
+      video: {description: "One YouTube id for the thumbnail step", required: false, default: ""}
 
 concurrency:
   group: channel_10-data        # long + Shorts runs share the DB: one at a time
@@ -29,6 +31,7 @@ jobs:
           echo "LOG_LEVEL=INFO" >> .env
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then echo "DRY_RUN=true" >> .env; else echo "DRY_RUN=false" >> .env; fi
       - name: Run slot 1 (pick + Claude check/title + upload)
+        if: github.event.inputs.thumbs_only != 'true'
         env:
           # Claude supervises the pick, title and description: API key first, then the subscription;
           # neither -> nothing is uploaded (owner 2026-12-19)
@@ -45,7 +48,9 @@ jobs:
           VERTEX_API_KEY: ${{ secrets.VERTEX_API_KEY }}
           VERTEX_PROJECT: ${{ secrets.VERTEX_PROJECT }}
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
-        run: python thumbnails.py --channel channel_10 --lang English
+        run: |
+          V="${{ github.event.inputs.video }}"
+          python thumbnails.py --channel channel_10 --lang English ${V:+--video "$V"}
       - name: Commit data
         if: always()
         uses: ./.github/actions/commit
