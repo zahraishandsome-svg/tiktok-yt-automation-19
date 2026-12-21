@@ -61,5 +61,43 @@
    ]
   },
   "at": "2026-12-20T15:31:47+00:00"
+ },
+ "2026-12-21": {
+  "long": true,
+  "shorts": 1,
+  "why": "27 long episodes are waiting (more than 10), so the every-2nd-day rhythm applies, and it has been 1.9 days since our last long, which only has 4 views in 45 hours and is not gaining fast. One Short today: no own clips are ready, but 2 cut Shorts are still possible from posted episodes, and the last Short drew 629 views. That stock is far too thin for 2 a day.",
+  "by": "claude",
+  "facts": {
+   "date_utc": "2026-12-21",
+   "long_episodes_waiting": 27,
+   "next_long_episode": "The third installment of the Cousin Hunger Games has arrived, and for...",
+   "next_long_posted_by_creator": "2026-06-13",
+   "creator_newest_long": "2026-12-20",
+   "creator_long_episodes_per_week_last_60_days": 1.28,
+   "days_since_our_last_long": 1.9,
+   "days_since_our_last_short": 1.0,
+   "own_short_clips_ready_now": 0,
+   "own_short_clips_waiting_later_in_the_series": 2,
+   "cut_shorts_enabled": true,
+   "cut_shorts_made_on": "laptop",
+   "cut_shorts_still_possible_from_posted_episodes": 2,
+   "longs_uploaded_total": 1,
+   "shorts_uploaded_total": 1,
+   "our_latest_uploads": [
+    {
+     "kind": "long",
+     "hours_up": 45,
+     "views": 4,
+     "title": "The second competition of the Cousin Hunger Games! The battlefield: @."
+    },
+    {
+     "kind": "short",
+     "hours_up": 48,
+     "views": 629,
+     "title": "Welcome to The Cousin Hunger Games! Two cousins. Endless @IHOP pancak."
+    }
+   ]
+  },
+  "at": "2026-12-21T15:32:08+00:00"
  }
 }
