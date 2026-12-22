@@ -99,5 +99,49 @@
    ]
   },
   "at": "2026-12-21T15:32:08+00:00"
+ },
+ "2026-12-22": {
+  "long": false,
+  "shorts": 1,
+  "why": "With 28 episodes waiting, longs go every 2nd day, and our last long went up only 0.9 days ago (0 views after 21h), so there is no long today. No own clips are ready, but 4 cut Shorts are still possible from posted episodes, and Shorts are far outperforming longs (637 vs 6 views), so post 1 cut Short.",
+  "by": "claude",
+  "facts": {
+   "date_utc": "2026-12-22",
+   "long_episodes_waiting": 28,
+   "next_long_episode": "Cousin Hunger Games Episode IV: Battle of the McNuggets 🍗 Two cousins...",
+   "next_long_posted_by_creator": "2026-06-24",
+   "creator_newest_long": "2026-12-20",
+   "creator_long_episodes_per_week_last_60_days": 1.28,
+   "days_since_our_last_long": 0.9,
+   "days_since_our_last_short": 1.0,
+   "own_short_clips_ready_now": 0,
+   "own_short_clips_waiting_later_in_the_series": 2,
+   "cut_shorts_enabled": true,
+   "cut_shorts_made_on": "laptop",
+   "cut_shorts_still_possible_from_posted_episodes": 4,
+   "longs_uploaded_total": 2,
+   "shorts_uploaded_total": 1,
+   "our_latest_uploads": [
+    {
+     "kind": "long",
+     "hours_up": 21,
+     "views": 0,
+     "title": "The third installment of the Cousin Hunger Games has arrived, and for."
+    },
+    {
+     "kind": "long",
+     "hours_up": 69,
+     "views": 6,
+     "title": "The second competition of the Cousin Hunger Games! The battlefield: @."
+    },
+    {
+     "kind": "short",
+     "hours_up": 72,
+     "views": 637,
+     "title": "Welcome to The Cousin Hunger Games! Two cousins. Endless @IHOP pancak."
+    }
+   ]
+  },
+  "at": "2026-12-22T15:33:10+00:00"
  }
 }
