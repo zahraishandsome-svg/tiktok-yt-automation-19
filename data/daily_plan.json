@@ -237,5 +237,61 @@
    ]
   },
   "at": "2026-12-24T15:31:46+00:00"
+ },
+ "2026-12-25": {
+  "long": true,
+  "shorts": 1,
+  "why": "With 27 long episodes waiting (more than 10) and 1.9 days since our last long, the every-2nd-day rhythm puts the next long up today, and the last long's 13 views mean it isn't still gaining fast. Shorts stock is thin: 0 own clips ready and only 4 possible cuts, far below 30 days' worth, so post 1 cut short today since recent Shorts are doing well (898 and 648 views).",
+  "by": "claude",
+  "facts": {
+   "date_utc": "2026-12-25",
+   "long_episodes_waiting": 27,
+   "next_long_episode": "Cousin Hunger Games Episode V: The Soup-er Bowl… In July? 🥣🤔 What sho...",
+   "next_long_posted_by_creator": "2026-07-05",
+   "creator_newest_long": "2026-12-20",
+   "creator_long_episodes_per_week_last_60_days": 1.17,
+   "days_since_our_last_long": 1.9,
+   "days_since_our_last_short": 1.0,
+   "own_short_clips_ready_now": 0,
+   "own_short_clips_waiting_later_in_the_series": 1,
+   "cut_shorts_enabled": true,
+   "cut_shorts_made_on": "laptop",
+   "cut_shorts_still_possible_from_posted_episodes": 4,
+   "longs_uploaded_total": 3,
+   "shorts_uploaded_total": 2,
+   "our_latest_uploads": [
+    {
+     "kind": "short",
+     "hours_up": 24,
+     "views": 898,
+     "title": "Some bonus footage from last week’s McNugget showdown that didn’t mak."
+    },
+    {
+     "kind": "long",
+     "hours_up": 45,
+     "views": 13,
+     "title": "Cousin Hunger Games Episode IV: Battle of the McNuggets 🍗 Two cousins."
+    },
+    {
+     "kind": "long",
+     "hours_up": 93,
+     "views": 4,
+     "title": "The third installment of the Cousin Hunger Games has arrived, and for."
+    },
+    {
+     "kind": "long",
+     "hours_up": 141,
+     "views": 9,
+     "title": "The second competition of the Cousin Hunger Games! The battlefield: @."
+    },
+    {
+     "kind": "short",
+     "hours_up": 144,
+     "views": 648,
+     "title": "Welcome to The Cousin Hunger Games! Two cousins. Endless @IHOP pancak."
+    }
+   ]
+  },
+  "at": "2026-12-25T15:32:12+00:00"
  }
 }
